@@ -1,13 +1,11 @@
 import { User } from "../types/user.type";
+import { ENV } from "../config/env.config";
 
 export function getUserdata(): User {
 
-    const emailAddress = process.env.EMAIL;
-    const password = process.env.PASSWORD;
-
     return {
-        emailAddress,
-        password,
-        fullName: "Jatin Shharma"
+        emailAddress: ENV.EMAIL,
+        password: ENV.PASSWORD,
+        fullName: ENV.USER_FULL_NAME
     };
 }

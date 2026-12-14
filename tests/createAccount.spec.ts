@@ -1,16 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { test } from '../fixtures/test.fixture';
 import { getCustomerInfo } from '../data/customerinfo.data';
-import { LoginPage } from '../pages/LoginPage';
-import { HomePage } from '../pages/HomePage';
-import { CreateAnAccountPage } from '../pages/CreateAnAccountPage';
-import { MyAccountPage } from '../pages/MyAccountPage';
 
-
-test('Verify successful account creation', async ({ page }) => {
-  const homePage = new HomePage(page);
-  const loginPage = new LoginPage(page);
-  const createAnAccountPage = new CreateAnAccountPage(page);
-  const myAccountPage = new MyAccountPage(page);
+test('Verify successful account creation', async ({ homePage, loginPage, createAnAccountPage, myAccountPage }) => {
   
   const customerInfo = getCustomerInfo();
 

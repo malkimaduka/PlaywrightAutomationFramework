@@ -1,12 +1,7 @@
-import test from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { HomePage } from "../pages/HomePage";
+import { test } from '../fixtures/test.fixture';
 import { getUserdata } from "../data/user.data";
 
-test('Verify successful user login', async ({ page }) => {
-
-  const homePage = new HomePage(page);
-  const loginPage = new LoginPage(page);
+test('Verify successful user login', async ({ homePage, loginPage }) => {
 
   const userData = getUserdata();
 
