@@ -7,6 +7,7 @@ export function getUserdata(): User {
 
     return {
         emailAddress,
-        password
+        password,
+        fullName: "Jatin Shharma"
     };
 }

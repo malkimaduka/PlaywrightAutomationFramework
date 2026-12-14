@@ -11,17 +11,11 @@ test('Verify successful account creation', async ({ page }) => {
   const loginPage = new LoginPage(page);
   const createAnAccountPage = new CreateAnAccountPage(page);
   const myAccountPage = new MyAccountPage(page);
+  
+  const customerInfo = getCustomerInfo();
 
   await homePage.signIn("Automation Practice");
-  await loginPage.createAccount(getCustomerInfo().emailAddress);
-  await createAnAccountPage.createAccount({
-    firstName: getCustomerInfo().firstName,
-    lastName: getCustomerInfo().lastName,
-    password: getCustomerInfo().password,
-    date: getCustomerInfo().date,
-    month: getCustomerInfo().month,
-    year: getCustomerInfo().year
-  });
+  await loginPage.createAccount(customerInfo.emailAddress);
+  await createAnAccountPage.createAccount(customerInfo);
   await myAccountPage.verifyAccountCreationMessage();
-  await page.close();
 });

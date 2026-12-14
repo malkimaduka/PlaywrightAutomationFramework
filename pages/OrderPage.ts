@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from "@playwright/test";
+import { ItemInfo, AddressInfo, ShippingInfo } from "../types/order.type";
 
 export class OrderPage {
     readonly page: Page;
@@ -66,19 +67,21 @@ export class OrderPage {
     async verifyAddressHeadingDisplayed() {
         await expect(this.addressHeading).toBeVisible();
     }
-    async verifyDeliveryAddressDisplayed(firstName: string, lastName: string, street: string, city: string, country: string, phone: string) {
-        await expect(this.deliveryName).toHaveText(`${firstName} ${lastName}`);
-        await expect(this.deliveryStreet).toHaveText(street);
-        await expect(this.deliveryCity).toHaveText(city);
-        await expect(this.deliveryCountry).toHaveText(country);
-        await expect(this.deliveryPhone).toHaveText(phone);
+    async verifyDeliveryAddressDisplayed(address: AddressInfo) {
+        await expect(this.deliveryName).toHaveText(
+            `${address.firstName} ${address.lastName}`
+        );
+        await expect(this.deliveryStreet).toHaveText(address.street);
+        await expect(this.deliveryCity).toHaveText(address.city);
+        await expect(this.deliveryCountry).toHaveText(address.country);
+        await expect(this.deliveryPhone).toHaveText(address.phone);
     }
     async verifyShippingHeadingDisplayed() {
         await expect(this.shippingHeading).toBeVisible();
     }
-    async verifyShippingDetails(carrierName: string,shippingCost: string) {
-        await expect(this.myCarrierDeliveryOption).toHaveText(carrierName);
-        await expect(this.myCarrierDeliveryPrice).toHaveText(shippingCost);
+    async verifyShippingDetails(shipping: ShippingInfo) {
+        await expect(this.myCarrierDeliveryOption).toHaveText(shipping.carrierName);
+        await expect(this.myCarrierDeliveryPrice).toHaveText(shipping.shippingCost);
     }
     async clickAgreeToTermsCheckbox() {
         await this.agreeToTermsCheckbox.check();
@@ -96,19 +99,23 @@ export class OrderPage {
         await this.processCarrier.click();
     }
 
-    async verifyProceedToCheckoutFlow(itemName: string, itemPrice: string, itemTotalPrice: string, firstName: string, lastName: string, street: string, city: string, country: string, phone: string, carrierName: string,shippingCost: string) {
+    async verifyProceedToCheckoutFlow(item: ItemInfo,address: AddressInfo,shipping: ShippingInfo) {
         await this.verifyOrderSummaryHeadingDisplayed();
-        await this.verifyItemNameDisplayed(itemName);
-        await this.verifyItemPriceDisplayed(itemPrice);
-        await this.verifyItemTotalPriceDisplayed(itemTotalPrice);
+        await this.verifyItemNameDisplayed(item.name);
+        await this.verifyItemPriceDisplayed(item.price);
+        await this.verifyItemTotalPriceDisplayed(item.totalPrice);
+
         await this.clickProceedToCheckoutButton();
+
         await this.verifyAddressHeadingDisplayed();
-        await this.verifyDeliveryAddressDisplayed(firstName, lastName, street, city, country, phone);
+        await this.verifyDeliveryAddressDisplayed(address);
         await this.clickProcessAddressButton();
+
         await this.verifyShippingHeadingDisplayed();
-        await this.verifyShippingDetails(carrierName,shippingCost);
+        await this.verifyShippingDetails(shipping);
         await this.clickAgreeToTermsCheckbox();
         await this.clickProcessCarrierButton();
+
         await this.verifyPaymentHeadingDisplayed();
         await this.verifyPaymentOptionDisplayed();
     }

@@ -1,8 +1,8 @@
 import { Locator, Page } from "@playwright/test";
+import { CustomerInfo } from "../types/customerinfo.type";
 
 export class CreateAnAccountPage {
     readonly page: Page;
-    readonly titleRadioButton: Locator;
     readonly firstNameInput: Locator;
     readonly lastNameInput: Locator;
     readonly passwordInput: Locator;
@@ -15,7 +15,6 @@ export class CreateAnAccountPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.titleRadioButton = page.getByRole('radio', { name: 'Mrs.' });
         this.firstNameInput = page.getByRole('textbox', { name: 'First name *' });
         this.lastNameInput = page.getByRole('textbox', { name: 'Last name *' });
         this.passwordInput = page.getByRole('textbox', { name: 'Password *' });
@@ -26,8 +25,11 @@ export class CreateAnAccountPage {
         this.newsletterCheckbox = page.getByRole('checkbox', { name: 'Sign up for our newsletter!' });
         this.registerButton = page.getByRole('button', { name: 'Register' });
     }
-    async selectTitle() {
-        await this.titleRadioButton.check();
+    async selectTitle(title: CustomerInfo["title"]) {
+        await this.page.getByRole('radio', {
+            name: title,
+            exact: true
+        }).check();
     }
     async enterFirstName(firstName: string) {
         await this.firstNameInput.fill(firstName);
@@ -56,8 +58,8 @@ export class CreateAnAccountPage {
     async clickRegisterButton() {
         await this.registerButton.click();
     }   
-    async createAccount(customerInfo: { firstName: string; lastName: string; password: string; date: string; month: string; year: string; }) {
-        await this.selectTitle();
+    async createAccount(customerInfo: CustomerInfo) {
+        await this.selectTitle(customerInfo.title);
         await this.enterFirstName(customerInfo.firstName);
         await this.enterLastName(customerInfo.lastName);
         await this.enterPassword(customerInfo.password);

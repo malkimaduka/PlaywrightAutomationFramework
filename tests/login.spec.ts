@@ -8,9 +8,10 @@ test('Verify successful user login', async ({ page }) => {
   const homePage = new HomePage(page);
   const loginPage = new LoginPage(page);
 
+  const userData = getUserdata();
+
   await homePage.signIn("Automation Practice")
-  await loginPage.login(getUserdata().emailAddress, getUserdata().password); 
-  await homePage.verifyUserNameDisplayed(); 
-  await page.close();
+  await loginPage.login(userData.emailAddress, userData.password); 
+  await homePage.verifyUserNameDisplayed(userData.fullName); 
 
 });

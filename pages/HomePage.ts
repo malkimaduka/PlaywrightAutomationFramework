@@ -3,14 +3,18 @@ import { Locator, Page, expect } from "@playwright/test";
 export class HomePage {
     readonly page: Page;
     readonly signInLink:Locator;
-    readonly userName: Locator;
     readonly womenLink: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.signInLink = page.getByRole('link', { name: 'Sign in' });
-        this.userName = page.getByRole('link', { name: 'Jatin Shharma' });
         this.womenLink = page.getByRole('link', { name: 'Women', description: 'Women', exact: true });
+    }
+    private getUserNameLocator(fullName: string): Locator {
+        return this.page.getByRole('link', {
+            name: fullName,
+            exact: true
+        });
     }
     async navigateToHomePage() {
         await this.page.goto('/');
@@ -21,8 +25,10 @@ export class HomePage {
     async clickSignInLink(){
         await this.signInLink.click();
     }
-    async verifyUserNameDisplayed() {
-        await this.userName.isVisible();
+    async verifyUserNameDisplayed(fullName: string) {
+        await expect(
+            this.getUserNameLocator(fullName)
+        ).toBeVisible();
     }
     async signIn(exppectedTitle: string){
         await this.navigateToHomePage();

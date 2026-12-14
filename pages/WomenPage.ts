@@ -1,46 +1,68 @@
 import { expect, Locator, Page } from "@playwright/test";
+import { ItemInfo } from "../types/order.type";
 
 export class WomenPage {
     readonly page: Page;
-    readonly tshirtNameLink: Locator;
-    readonly tshirtName: Locator;
-    readonly tshirtPrice: Locator;
     readonly addToCartButton: Locator;
     readonly productAddedToCartMessage: Locator;
     readonly proceedToCheckoutButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.tshirtNameLink = page.getByText('Faded Short Sleeves T-shirt', { exact: true });
-        this.tshirtName = page.getByRole('heading', { name: 'Faded Short Sleeves T-shirt' });
-        this.tshirtPrice = page.getByText('$16.51');
         this.addToCartButton = page.getByRole('button', { name: 'Add to cart' });
         this.productAddedToCartMessage = page.getByText('Product successfully added to');
         this.proceedToCheckoutButton = page.getByRole('link', { name: 'Proceed to checkout' });
+    }
+    private getProductNameLink(productName: string): Locator {
+        return this.page.getByText(productName, {
+            exact: true
+        });
+    }
 
+    private getProductName(productName: string): Locator {
+        return this.page.getByRole('heading', {
+            name: productName,
+            exact: true
+        });
     }
-    async clicktshirtName() {
-        await this.tshirtNameLink.click();
+
+    private getProductPrice(price: string): Locator {
+        return this.page.getByText(price, {
+            exact: true
+        });
     }
-    async verifytshirtNameDisplayed() {
-        await expect(this.tshirtName).toBeVisible();
+    async clickProductName(productName: string) {
+        await this.getProductNameLink(productName).click();
     }
-    async verifytshirtPriceDisplayed() {
-        await expect(this.tshirtPrice).toBeVisible();
+
+    async verifyProductNameDisplayed(productName: string) {
+        await expect(
+            this.getProductName(productName)
+        ).toBeVisible();
     }
+
+    async verifyProductPriceDisplayed(price: string) {
+        await expect(
+            this.getProductPrice(price)
+        ).toBeVisible();
+    }
+
     async clickAddToCartButton() {
         await this.addToCartButton.click();
     }
+
     async verifyProductAddedToCartMessageDisplayed() {
         await expect(this.productAddedToCartMessage).toBeVisible();
     }
+
     async clickProceedToCheckoutButton() {
         await this.proceedToCheckoutButton.click();
     }
-    async addItemToCart() {
-        await this.clicktshirtName();
-        await this.verifytshirtNameDisplayed();
-        await this.verifytshirtPriceDisplayed();
+
+    async addItemToCart(item: ItemInfo) {
+        await this.clickProductName(item.name);
+        await this.verifyProductNameDisplayed(item.name);
+        await this.verifyProductPriceDisplayed(item.price);
         await this.clickAddToCartButton();
         await this.verifyProductAddedToCartMessageDisplayed();
         await this.clickProceedToCheckoutButton();
