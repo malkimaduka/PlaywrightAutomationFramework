@@ -24,8 +24,8 @@ jobs:
       CI: true
       EMAIL: ${{ secrets.EMAIL }}
       PASSWORD: ${{ secrets.PASSWORD }}
-      BASE_URL: ${{ vars.BASE_URL }}
-      USER_FULL_NAME: ${{ vars.USER_FULL_NAME }}
+      BASE_URL: ${{ secrets.BASE_URL }}
+      USER_FULL_NAME: ${{ secrets.USER_FULL_NAME }}
 
     steps:
       - name: Checkout repository

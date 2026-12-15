@@ -23,6 +23,8 @@ export class OrderPage {
     readonly paymentOption: Locator;
     readonly processAddress: Locator;
     readonly processCarrier: Locator;
+    readonly deleteCartItemButton: Locator;
+    readonly emptyCartMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -46,6 +48,11 @@ export class OrderPage {
         this.paymentOption = page.getByText('No payment modules have been');
         this.processAddress = page.locator('[name="processAddress"]');
         this.processCarrier = page.locator('[name="processCarrier"]');
+        this.deleteCartItemButton = page.locator('a.cart_quantity_delete');
+        this.emptyCartMessage = page.getByText('Your shopping cart is empty.',{ exact: true });
+        this.deleteCartItemButton = page.locator('a.cart_quantity_delete:visible');
+        this.emptyCartMessage = page.getByText('Your shopping cart is empty.',{ exact: true }).filter({ visible: true });
+    
     }
 
     async verifyOrderSummaryHeadingDisplayed() {
@@ -118,5 +125,23 @@ export class OrderPage {
 
         await this.verifyPaymentHeadingDisplayed();
         await this.verifyPaymentOptionDisplayed();
+    }
+    async navigateToCartPage() {
+        await this.page.goto('/order');
+    }
+    async verifyCartIsEmpty() {
+        await expect(this.emptyCartMessage).toBeVisible();
+    }
+    async clearShoppingCart() {
+
+        await this.navigateToCartPage();
+        await expect(this.deleteCartItemButton.first().or(this.emptyCartMessage).first()).toBeVisible();
+
+        while (await this.deleteCartItemButton.count() > 0) {
+            const currentItemCount =await this.deleteCartItemButton.count();
+            await this.deleteCartItemButton.first().click();
+            await expect(this.deleteCartItemButton).toHaveCount(currentItemCount - 1);
+        }
+        await this.verifyCartIsEmpty();
     }
 }

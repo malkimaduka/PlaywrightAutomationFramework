@@ -6,7 +6,7 @@ export function getCustomerInfo(): CustomerInfo{
         title: "Mr.",
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
-        emailAddress: faker.internet.email(),
+        emailAddress: `qa_${faker.string.uuid()}@example.com`,
         password: faker.internet.password(),
         date: "11",
         month: "11",
