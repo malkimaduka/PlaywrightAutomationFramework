@@ -1,13 +1,12 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
-   
-    readonly page:Page; 
-    readonly emailInput:Locator;
-    readonly passwordInput:Locator;
-    readonly signInButton:Locator;
-    readonly createAccountEmail:Locator;
-    readonly createAccountButton:Locator;
+    readonly page: Page;
+    readonly emailInput: Locator;
+    readonly passwordInput: Locator;
+    readonly signInButton: Locator;
+    readonly createAccountEmail: Locator;
+    readonly createAccountButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -17,13 +16,13 @@ export class LoginPage {
         this.createAccountEmail = page.locator('#email_create');
         this.createAccountButton = page.locator('#SubmitCreate');
     }
-    async enterEmail(email: string){
-        await this.emailInput.fill(email)
+    async enterEmail(email: string) {
+        await this.emailInput.fill(email);
     }
-    async enterPassword(password:string){
-        await this.passwordInput.fill(password)
+    async enterPassword(password: string) {
+        await this.passwordInput.fill(password);
     }
-    async clickSignInButton(){
+    async clickSignInButton() {
         await this.signInButton.click();
     }
     async login(email: string, password: string) {
@@ -31,15 +30,14 @@ export class LoginPage {
         await this.enterPassword(password);
         await this.clickSignInButton();
     }
-    async enterCreateAccountEmail(email: string){
+    async enterCreateAccountEmail(email: string) {
         await this.createAccountEmail.fill(email);
     }
-    async clickCreateAccountButton(){
-         await this.createAccountButton.click(); 
-    }  
-    async createAccount(email: string){
+    async clickCreateAccountButton() {
+        await this.createAccountButton.click();
+    }
+    async createAccount(email: string) {
         await this.enterCreateAccountEmail(email);
         await this.clickCreateAccountButton();
     }
-
-}    
+}

@@ -6,7 +6,7 @@ export interface AddressInfo {
     country: string;
     phone: string;
 }
-export interface ItemInfo{
+export interface ItemInfo {
     name: string;
     price: string;
     totalPrice: string;

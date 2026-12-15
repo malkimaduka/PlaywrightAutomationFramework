@@ -17,7 +17,6 @@ type PageFixtures = {
 };
 
 export const test = base.extend<PageFixtures>({
-
     homePage: async ({ page }, use) => {
         await use(new HomePage(page));
     },
@@ -40,7 +39,7 @@ export const test = base.extend<PageFixtures>({
 
     orderPage: async ({ page }, use) => {
         await use(new OrderPage(page));
-    }
+    },
 });
 
 export { expect } from '@playwright/test';

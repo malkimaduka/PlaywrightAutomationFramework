@@ -1,5 +1,5 @@
-export interface CustomerInfo{
-    title: "Mr." | "Mrs.";
+export interface CustomerInfo {
+    title: 'Mr.' | 'Mrs.';
     firstName: string;
     lastName: string;
     emailAddress: string;

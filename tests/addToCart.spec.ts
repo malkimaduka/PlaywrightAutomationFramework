@@ -1,16 +1,10 @@
 import { test } from '../fixtures/test.fixture';
 
-import {
-    getAddressInfo,
-    getItemInfo,
-    getShippingInfo
-} from '../data/order.data';
+import { getAddressInfo, getItemInfo, getShippingInfo } from '../data/order.data';
 
 import { getUserdata } from '../data/user.data';
 
-
 test.beforeEach(async ({ homePage, orderPage }) => {
-
     const user = getUserdata();
 
     await homePage.navigateToHomePage();
@@ -20,19 +14,11 @@ test.beforeEach(async ({ homePage, orderPage }) => {
     await orderPage.clearShoppingCart();
 });
 
-
 test.afterEach(async ({ orderPage }) => {
-
     await orderPage.clearShoppingCart();
 });
 
-
-test('Verify add item to cart', async ({
-    homePage,
-    womenPage,
-    orderPage
-}) => {
-
+test('Verify add item to cart', async ({ homePage, womenPage, orderPage }) => {
     const item = getItemInfo();
     const address = getAddressInfo();
     const shipping = getShippingInfo();
@@ -41,9 +27,5 @@ test('Verify add item to cart', async ({
 
     await womenPage.addItemToCart(item);
 
-    await orderPage.verifyProceedToCheckoutFlow(
-        item,
-        address,
-        shipping
-    );
+    await orderPage.verifyProceedToCheckoutFlow(item, address, shipping);
 });

@@ -1,4 +1,3 @@
-
 # Playwright Automation Framework
 
 [![Playwright Regression Tests](https://github.com/malkimaduka/PlaywrightAutomationFramework/actions/workflows/playwright.yml/badge.svg)](https://github.com/malkimaduka/PlaywrightAutomationFramework/actions/workflows/playwright.yml)
@@ -40,10 +39,10 @@ regression execution through GitHub Actions.
 
 ## Test Scenarios
 
-| Test Scenario | Description |
-| --- | --- |
-| User Registration | Verify new customer account creation |
-| User Login | Verify existing customer login |
+| Test Scenario            | Description                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| User Registration        | Verify new customer account creation                                           |
+| User Login               | Verify existing customer login                                                 |
 | Add to Cart and Checkout | Verify product details, cart totals, delivery address and shipping information |
 
 ## Project Structure

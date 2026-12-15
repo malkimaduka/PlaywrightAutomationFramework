@@ -2,7 +2,6 @@ import { defineConfig, devices } from '@playwright/test';
 import { ENV } from './config/env.config';
 
 export default defineConfig({
-
     testDir: './tests',
 
     fullyParallel: true,
@@ -16,9 +15,12 @@ export default defineConfig({
     reporter: [
         ['list'],
         ['html', { open: 'never' }],
-        ['junit', {
-            outputFile: 'test-results/results.xml'
-        }]
+        [
+            'junit',
+            {
+                outputFile: 'test-results/results.xml',
+            },
+        ],
     ],
 
     use: {
@@ -27,7 +29,6 @@ export default defineConfig({
     },
 
     projects: [
-
         // Authentication setup
         {
             name: 'setup',
@@ -38,12 +39,9 @@ export default defineConfig({
         // Unauthenticated tests
         {
             name: 'chromium',
-            testMatch: [
-                /login\.spec\.ts/,
-                /createAccount\.spec\.ts/
-            ],
+            testMatch: [/login\.spec\.ts/, /createAccount\.spec\.ts/],
             use: {
-                ...devices['Desktop Chrome']
+                ...devices['Desktop Chrome'],
             },
         },
 
@@ -54,7 +52,7 @@ export default defineConfig({
             dependencies: ['setup'],
             use: {
                 ...devices['Desktop Chrome'],
-                storageState: 'playwright/.auth/user.json'
+                storageState: 'playwright/.auth/user.json',
             },
         },
     ],

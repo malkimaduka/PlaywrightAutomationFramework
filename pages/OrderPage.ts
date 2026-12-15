@@ -1,5 +1,5 @@
-import { expect, Locator, Page } from "@playwright/test";
-import { ItemInfo, AddressInfo, ShippingInfo } from "../types/order.type";
+import { expect, Locator, Page } from '@playwright/test';
+import { ItemInfo, AddressInfo, ShippingInfo } from '../types/order.type';
 
 export class OrderPage {
     readonly page: Page;
@@ -28,20 +28,22 @@ export class OrderPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.orderSummaryHeading = page.getByRole('heading', { name: 'Shopping-cart summary Your' });
+        this.orderSummaryHeading = page.getByRole('heading', {
+            name: 'Shopping-cart summary Your',
+        });
         this.itemName = page.locator("//a[text()='Faded Short Sleeves T-shirt']");
         this.itemPrice = page.locator("//li[@class='price']");
-        this.itemTotalPrice = page.locator("#total_price");
+        this.itemTotalPrice = page.locator('#total_price');
         this.proceedToCheckoutButton = page.getByRole('link', { name: 'Proceed to checkout' });
         this.addressHeading = page.getByRole('heading', { name: 'Addresses' });
-        this.deliveryAddress = page.locator("#address_delivery");
+        this.deliveryAddress = page.locator('#address_delivery');
         this.deliveryName = this.deliveryAddress.locator('.address_firstname');
         this.deliveryStreet = this.deliveryAddress.locator('.address_address1');
         this.deliveryCity = this.deliveryAddress.locator('.address_city');
         this.deliveryCountry = this.deliveryAddress.locator('.address_country_name');
         this.deliveryPhone = this.deliveryAddress.locator('.address_phone');
-        this.shippingHeading = page.getByRole('heading', { name: 'Shipping:' }); 
-        this.myCarrierDeliveryOption = page.locator('.delivery_option td strong'); 
+        this.shippingHeading = page.getByRole('heading', { name: 'Shipping:' });
+        this.myCarrierDeliveryOption = page.locator('.delivery_option td strong');
         this.myCarrierDeliveryPrice = page.locator('div.delivery_option_price');
         this.agreeToTermsCheckbox = page.getByRole('checkbox', { name: 'I agree to the terms of' });
         this.paymentHeading = page.getByRole('heading', { name: 'Please choose your payment' });
@@ -49,10 +51,11 @@ export class OrderPage {
         this.processAddress = page.locator('[name="processAddress"]');
         this.processCarrier = page.locator('[name="processCarrier"]');
         this.deleteCartItemButton = page.locator('a.cart_quantity_delete');
-        this.emptyCartMessage = page.getByText('Your shopping cart is empty.',{ exact: true });
+        this.emptyCartMessage = page.getByText('Your shopping cart is empty.', { exact: true });
         this.deleteCartItemButton = page.locator('a.cart_quantity_delete:visible');
-        this.emptyCartMessage = page.getByText('Your shopping cart is empty.',{ exact: true }).filter({ visible: true });
-    
+        this.emptyCartMessage = page
+            .getByText('Your shopping cart is empty.', { exact: true })
+            .filter({ visible: true });
     }
 
     async verifyOrderSummaryHeadingDisplayed() {
@@ -75,9 +78,7 @@ export class OrderPage {
         await expect(this.addressHeading).toBeVisible();
     }
     async verifyDeliveryAddressDisplayed(address: AddressInfo) {
-        await expect(this.deliveryName).toHaveText(
-            `${address.firstName} ${address.lastName}`
-        );
+        await expect(this.deliveryName).toHaveText(`${address.firstName} ${address.lastName}`);
         await expect(this.deliveryStreet).toHaveText(address.street);
         await expect(this.deliveryCity).toHaveText(address.city);
         await expect(this.deliveryCountry).toHaveText(address.country);
@@ -106,7 +107,11 @@ export class OrderPage {
         await this.processCarrier.click();
     }
 
-    async verifyProceedToCheckoutFlow(item: ItemInfo,address: AddressInfo,shipping: ShippingInfo) {
+    async verifyProceedToCheckoutFlow(
+        item: ItemInfo,
+        address: AddressInfo,
+        shipping: ShippingInfo,
+    ) {
         await this.verifyOrderSummaryHeadingDisplayed();
         await this.verifyItemNameDisplayed(item.name);
         await this.verifyItemPriceDisplayed(item.price);
@@ -133,12 +138,13 @@ export class OrderPage {
         await expect(this.emptyCartMessage).toBeVisible();
     }
     async clearShoppingCart() {
-
         await this.navigateToCartPage();
-        await expect(this.deleteCartItemButton.first().or(this.emptyCartMessage).first()).toBeVisible();
+        await expect(
+            this.deleteCartItemButton.first().or(this.emptyCartMessage).first(),
+        ).toBeVisible();
 
-        while (await this.deleteCartItemButton.count() > 0) {
-            const currentItemCount =await this.deleteCartItemButton.count();
+        while ((await this.deleteCartItemButton.count()) > 0) {
+            const currentItemCount = await this.deleteCartItemButton.count();
             await this.deleteCartItemButton.first().click();
             await expect(this.deleteCartItemButton).toHaveCount(currentItemCount - 1);
         }

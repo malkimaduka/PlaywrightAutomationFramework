@@ -1,5 +1,5 @@
-import { expect, Locator, Page } from "@playwright/test";
-import { ItemInfo } from "../types/order.type";
+import { expect, Locator, Page } from '@playwright/test';
+import { ItemInfo } from '../types/order.type';
 
 export class WomenPage {
     readonly page: Page;
@@ -15,20 +15,20 @@ export class WomenPage {
     }
     private getProductNameLink(productName: string): Locator {
         return this.page.getByText(productName, {
-            exact: true
+            exact: true,
         });
     }
 
     private getProductName(productName: string): Locator {
         return this.page.getByRole('heading', {
             name: productName,
-            exact: true
+            exact: true,
         });
     }
 
     private getProductPrice(price: string): Locator {
         return this.page.getByText(price, {
-            exact: true
+            exact: true,
         });
     }
     async clickProductName(productName: string) {
@@ -36,15 +36,11 @@ export class WomenPage {
     }
 
     async verifyProductNameDisplayed(productName: string) {
-        await expect(
-            this.getProductName(productName)
-        ).toBeVisible();
+        await expect(this.getProductName(productName)).toBeVisible();
     }
 
     async verifyProductPriceDisplayed(price: string) {
-        await expect(
-            this.getProductPrice(price)
-        ).toBeVisible();
+        await expect(this.getProductPrice(price)).toBeVisible();
     }
 
     async clickAddToCartButton() {

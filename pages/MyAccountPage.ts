@@ -1,4 +1,4 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from '@playwright/test';
 
 export class MyAccountPage {
     readonly page: Page;
@@ -11,5 +11,4 @@ export class MyAccountPage {
     async verifyAccountCreationMessage() {
         await expect(this.accountCreationMessage).toBeVisible();
     }
-
 }
