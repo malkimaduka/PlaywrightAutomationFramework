@@ -21,6 +21,12 @@ export default defineConfig({
                 outputFile: 'test-results/results.xml',
             },
         ],
+        [
+            'allure-playwright',
+            {
+                resultsDir: 'allure-results',
+            },
+        ],
     ],
 
     use: {

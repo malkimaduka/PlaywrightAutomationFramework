@@ -8,3 +8,6 @@ playwright/.auth/
 .env
 .env.*
 !.env.example
+# Allure reporting
+allure-results/
+allure-report/

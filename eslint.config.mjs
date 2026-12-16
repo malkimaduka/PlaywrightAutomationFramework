@@ -13,6 +13,8 @@ export default tseslint.config(
             'playwright/.auth/**',
             'playwright/.cache/**',
             'dist/**',
+            'allure-results/**',
+            'allure-report/**',
         ],
     },
 

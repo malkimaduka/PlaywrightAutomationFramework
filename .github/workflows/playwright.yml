@@ -59,6 +59,12 @@ jobs:
                   node-version: '22.18.0'
                   cache: npm
 
+            - name: Setup Java for Allure
+              uses: actions/setup-java@v5
+              with:
+                  distribution: 'temurin'
+                  java-version: '17'
+
             - name: Install dependencies
               run: npm ci
 
@@ -105,6 +111,10 @@ jobs:
                       ;;
                   esac
 
+            - name: Generate Allure Report
+              if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
+              run: npm run allure:generate
+
             - name: Publish test results
               uses: EnricoMi/publish-unit-test-result-action@v2
               if: ${{ !cancelled() }}
@@ -125,4 +135,12 @@ jobs:
               with:
                   name: test-results
                   path: test-results/
+                  retention-days: 30
+
+            - name: Upload Allure Report
+              uses: actions/upload-artifact@v6
+              if: ${{ !cancelled() && hashFiles('allure-report/index.html') != '' }}
+              with:
+                  name: allure-report
+                  path: allure-report/
                   retention-days: 30
