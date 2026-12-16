@@ -1,4 +1,6 @@
-name: Playwright Tests - ${{ inputs.test_suite || 'regression' }}
+name: Playwright Tests
+
+run-name: Playwright Tests - ${{ inputs.test_suite || 'regression' }}
 
 on:
     push:
