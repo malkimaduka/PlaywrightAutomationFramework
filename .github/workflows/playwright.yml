@@ -1,6 +1,6 @@
 name: Playwright Tests
 
-run-name: Playwright Tests - ${{ inputs.test_suite || 'regression' }}
+run-name: Playwright Tests - ${{ inputs.test_suite || 'regression' }} - ${{ inputs.browser || 'all' }}
 
 on:
     push:
@@ -10,16 +10,27 @@ on:
         branches: [main, master]
 
     workflow_dispatch:
-        inputs:
-            test_suite:
-                description: 'Select test suite to execute'
-                required: true
-                default: 'regression'
-                type: choice
-                options:
-                    - smoke
-                    - regression
-                    - all
+    inputs:
+        test_suite:
+        description: 'Select test suite'
+        required: true
+        default: 'regression'
+        type: choice
+        options:
+            - smoke
+            - regression
+            - all
+
+        browser:
+        description: 'Select browser'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+            - all
+            - chromium
+            - firefox
+            - webkit
 
 permissions:
     contents: read
@@ -66,21 +77,31 @@ jobs:
             - name: Run selected test suite
               env:
                   TEST_SUITE: ${{ inputs.test_suite || 'regression' }}
+                  BROWSER: ${{ inputs.browser || 'all' }}
               run: |
+                  PROJECT_ARGS=()
+
+                  if [ "$BROWSER" != "all" ]; then
+                  PROJECT_ARGS=(
+                      "--project=$BROWSER"
+                      "--project=$BROWSER-authenticated"
+                  )
+                  fi
+
                   case "$TEST_SUITE" in
-                      smoke)
-                          npm run test:smoke
-                          ;;
-                      regression)
-                          npm run test:regression
-                          ;;
-                      all)
-                          npm test
-                          ;;
-                      *)
-                          echo "Invalid test suite"
-                          exit 1
-                          ;;
+                  smoke)
+                      npm run test:smoke -- "${PROJECT_ARGS[@]}"
+                      ;;
+                  regression)
+                      npm run test:regression -- "${PROJECT_ARGS[@]}"
+                      ;;
+                  all)
+                      npm test -- "${PROJECT_ARGS[@]}"
+                      ;;
+                  *)
+                      echo "Invalid test suite: $TEST_SUITE"
+                      exit 1
+                      ;;
                   esac
 
             - name: Publish test results
