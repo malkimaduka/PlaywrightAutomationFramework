@@ -52,6 +52,7 @@ export default tseslint.config(
                         'verifyUserNameDisplayed',
                         'verifyAccountCreationMessage',
                         'verifyProceedToCheckoutFlow',
+                        'verifyLoginErrorMessage',
                     ],
                 },
             ],

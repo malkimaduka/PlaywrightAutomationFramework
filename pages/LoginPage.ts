@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 export class LoginPage {
     readonly page: Page;
@@ -7,6 +7,7 @@ export class LoginPage {
     readonly signInButton: Locator;
     readonly createAccountEmail: Locator;
     readonly createAccountButton: Locator;
+    readonly loginErrorMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -15,6 +16,7 @@ export class LoginPage {
         this.signInButton = page.getByRole('button', { name: 'Sign in' });
         this.createAccountEmail = page.locator('#email_create');
         this.createAccountButton = page.locator('#SubmitCreate');
+        this.loginErrorMessage = page.locator('#center_column .alert.alert-danger ol li');
     }
     async enterEmail(email: string) {
         await this.emailInput.fill(email);
@@ -39,5 +41,9 @@ export class LoginPage {
     async createAccount(email: string) {
         await this.enterCreateAccountEmail(email);
         await this.clickCreateAccountButton();
+    }
+    async verifyLoginErrorMessage(expectedMessage: string) {
+        await expect(this.loginErrorMessage).toBeVisible();
+        await expect(this.loginErrorMessage).toHaveText(expectedMessage);
     }
 }
