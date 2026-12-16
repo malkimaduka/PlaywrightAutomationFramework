@@ -4,13 +4,13 @@ import { ENV } from './config/env.config';
 export default defineConfig({
     testDir: './tests',
 
-    fullyParallel: true,
+    fullyParallel: false,
 
     forbidOnly: !!process.env.CI,
 
     retries: process.env.CI ? 2 : 0,
 
-    workers: process.env.CI ? 1 : undefined,
+    workers: 1,
 
     reporter: [
         ['list'],
@@ -38,10 +38,12 @@ export default defineConfig({
         {
             name: 'setup',
             testMatch: /auth\.setup\.ts/,
-            use: { ...devices['Desktop Chrome'] },
+            use: {
+                ...devices['Desktop Chrome'],
+            },
         },
 
-        // Unauthenticated tests
+        // Chromium - Unauthenticated tests
         {
             name: 'chromium',
             testMatch: [/login\.spec\.ts/, /createAccount\.spec\.ts/],
@@ -50,13 +52,53 @@ export default defineConfig({
             },
         },
 
-        // Authenticated tests
+        // Chromium - Authenticated tests
         {
             name: 'chromium-authenticated',
             testMatch: /addToCart\.spec\.ts/,
             dependencies: ['setup'],
             use: {
                 ...devices['Desktop Chrome'],
+                storageState: 'playwright/.auth/user.json',
+            },
+        },
+
+        // Firefox - Unauthenticated tests
+        {
+            name: 'firefox',
+            testMatch: [/login\.spec\.ts/, /createAccount\.spec\.ts/],
+            use: {
+                ...devices['Desktop Firefox'],
+            },
+        },
+
+        // Firefox - Authenticated tests
+        {
+            name: 'firefox-authenticated',
+            testMatch: /addToCart\.spec\.ts/,
+            dependencies: ['setup'],
+            use: {
+                ...devices['Desktop Firefox'],
+                storageState: 'playwright/.auth/user.json',
+            },
+        },
+
+        // WebKit - Unauthenticated tests
+        {
+            name: 'webkit',
+            testMatch: [/login\.spec\.ts/, /createAccount\.spec\.ts/],
+            use: {
+                ...devices['Desktop Safari'],
+            },
+        },
+
+        // WebKit - Authenticated tests
+        {
+            name: 'webkit-authenticated',
+            testMatch: /addToCart\.spec\.ts/,
+            dependencies: ['setup'],
+            use: {
+                ...devices['Desktop Safari'],
                 storageState: 'playwright/.auth/user.json',
             },
         },
