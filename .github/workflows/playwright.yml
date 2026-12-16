@@ -8,6 +8,16 @@ on:
         branches: [main, master]
 
     workflow_dispatch:
+        inputs:
+            test_suite:
+                description: 'Select test suite to execute'
+                required: true
+                default: 'regression'
+                type: choice
+                options:
+                    - smoke
+                    - regression
+                    - all
 
 permissions:
     contents: read
@@ -51,8 +61,25 @@ jobs:
             - name: Install Playwright browsers
               run: npx playwright install --with-deps
 
-            - name: Run regression test suite
-              run: npx playwright test
+            - name: Run selected test suite
+              env:
+                  TEST_SUITE: ${{ inputs.test_suite || 'regression' }}
+              run: |
+                  case "$TEST_SUITE" in
+                      smoke)
+                          npm run test:smoke
+                          ;;
+                      regression)
+                          npm run test:regression
+                          ;;
+                      all)
+                          npm test
+                          ;;
+                      *)
+                          echo "Invalid test suite"
+                          exit 1
+                          ;;
+                  esac
 
             - name: Publish test results
               uses: EnricoMi/publish-unit-test-result-action@v2

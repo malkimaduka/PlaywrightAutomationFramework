@@ -13,7 +13,11 @@
         "lint": "eslint \"**/*.ts\"",
         "lint:fix": "eslint \"**/*.ts\" --fix",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "test:smoke": "playwright test --grep @smoke",
+        "test:regression": "playwright test --grep @regression",
+        "test:smoke:headed": "playwright test --grep @smoke --headed",
+        "test:regression:headed": "playwright test --grep @regression --headed"
     },
     "keywords": [],
     "author": "",

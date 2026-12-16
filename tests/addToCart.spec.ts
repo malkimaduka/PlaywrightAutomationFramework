@@ -18,14 +18,20 @@ test.afterEach(async ({ orderPage }) => {
     await orderPage.clearShoppingCart();
 });
 
-test('Verify add item to cart', async ({ homePage, womenPage, orderPage }) => {
-    const item = getItemInfo();
-    const address = getAddressInfo();
-    const shipping = getShippingInfo();
+test(
+    'Verify add item to cart',
+    {
+        tag: ['@regression', '@smoke'],
+    },
+    async ({ homePage, womenPage, orderPage }) => {
+        const item = getItemInfo();
+        const address = getAddressInfo();
+        const shipping = getShippingInfo();
 
-    await homePage.clickWomenLink();
+        await homePage.clickWomenLink();
 
-    await womenPage.addItemToCart(item);
+        await womenPage.addItemToCart(item);
 
-    await orderPage.verifyProceedToCheckoutFlow(item, address, shipping);
-});
+        await orderPage.verifyProceedToCheckoutFlow(item, address, shipping);
+    },
+);
