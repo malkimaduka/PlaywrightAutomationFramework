@@ -15,9 +15,17 @@ test(
     async ({ homePage, loginPage }) => {
         const userData = getUserdata();
 
-        await homePage.signIn('Automation Practice');
-        await loginPage.login(userData.emailAddress, userData.password);
-        await homePage.verifyUserNameDisplayed(userData.fullName);
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
+
+        await test.step('Login with valid credentials', async () => {
+            await loginPage.login(userData.emailAddress, userData.password);
+        });
+
+        await test.step('Verify successful login', async () => {
+            await homePage.verifyUserNameDisplayed(userData.fullName);
+        });
     },
 );
 
@@ -29,11 +37,17 @@ test(
     async ({ homePage, loginPage }) => {
         const userData = getUserWithInvalidPassword();
 
-        await homePage.signIn('Automation Practice');
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
 
-        await loginPage.login(userData.emailAddress, userData.password);
+        await test.step('Login with invalid password', async () => {
+            await loginPage.login(userData.emailAddress, userData.password);
+        });
 
-        await loginPage.verifyLoginErrorMessage('Authentication failed.');
+        await test.step('Verify authentication error message', async () => {
+            await loginPage.verifyLoginErrorMessage('Authentication failed.');
+        });
     },
 );
 
@@ -45,11 +59,17 @@ test(
     async ({ homePage, loginPage }) => {
         const userData = getUserWithEmptyPassword();
 
-        await homePage.signIn('Automation Practice');
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
 
-        await loginPage.login(userData.emailAddress, userData.password);
+        await test.step('Login without entering password', async () => {
+            await loginPage.login(userData.emailAddress, userData.password);
+        });
 
-        await loginPage.verifyLoginErrorMessage('Password is required.');
+        await test.step('Verify password validation message', async () => {
+            await loginPage.verifyLoginErrorMessage('Password is required.');
+        });
     },
 );
 
@@ -61,11 +81,17 @@ test(
     async ({ homePage, loginPage }) => {
         const userData = getUserWithEmptyEmail();
 
-        await homePage.signIn('Automation Practice');
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
 
-        await loginPage.login(userData.emailAddress, userData.password);
+        await test.step('Login without entering email', async () => {
+            await loginPage.login(userData.emailAddress, userData.password);
+        });
 
-        await loginPage.verifyLoginErrorMessage('An email address required.');
+        await test.step('Verify email validation message', async () => {
+            await loginPage.verifyLoginErrorMessage('An email address required.');
+        });
     },
 );
 
@@ -77,10 +103,16 @@ test(
     async ({ homePage, loginPage }) => {
         const userData = getUserWithUnregisteredEmail();
 
-        await homePage.signIn('Automation Practice');
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
 
-        await loginPage.login(userData.emailAddress, userData.password);
+        await test.step('Login with unregistered email', async () => {
+            await loginPage.login(userData.emailAddress, userData.password);
+        });
 
-        await loginPage.verifyLoginErrorMessage('Authentication failed.');
+        await test.step('Verify authentication error message', async () => {
+            await loginPage.verifyLoginErrorMessage('Authentication failed.');
+        });
     },
 );

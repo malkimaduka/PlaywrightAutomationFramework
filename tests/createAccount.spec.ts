@@ -9,9 +9,20 @@ test(
     async ({ homePage, loginPage, createAnAccountPage, myAccountPage }) => {
         const customerInfo = getCustomerInfo();
 
-        await homePage.signIn('Automation Practice');
-        await loginPage.createAccount(customerInfo.emailAddress);
-        await createAnAccountPage.createAccount(customerInfo);
-        await myAccountPage.verifyAccountCreationMessage();
+        await test.step('Navigate to login page', async () => {
+            await homePage.signIn('Automation Practice');
+        });
+
+        await test.step('Initiate customer registration', async () => {
+            await loginPage.createAccount(customerInfo.emailAddress);
+        });
+
+        await test.step('Complete customer registration', async () => {
+            await createAnAccountPage.createAccount(customerInfo);
+        });
+
+        await test.step('Verify successful account creation', async () => {
+            await myAccountPage.verifyAccountCreationMessage();
+        });
     },
 );

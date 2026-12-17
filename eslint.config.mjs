@@ -15,6 +15,8 @@ export default tseslint.config(
             'dist/**',
             'allure-results/**',
             'allure-report/**',
+            'allure-public-results/**',
+            'allure-public-report/**',
         ],
     },
 

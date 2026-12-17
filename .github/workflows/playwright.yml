@@ -115,6 +115,10 @@ jobs:
               if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
               run: npm run allure:generate
 
+            - name: Generate Public Allure Report
+              if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+              run: npm run allure:public:generate
+
             - name: Publish test results
               uses: EnricoMi/publish-unit-test-result-action@v2
               if: ${{ !cancelled() }}
@@ -144,3 +148,27 @@ jobs:
                   name: allure-report
                   path: allure-report/
                   retention-days: 30
+
+            - name: Upload Public Allure Report to GitHub Pages
+              if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: allure-public-report/
+
+    deploy:
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+        needs: test
+        runs-on: ubuntu-latest
+
+        permissions:
+            pages: write
+            id-token: write
+
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+
+        steps:
+            - name: Deploy Public Allure Report
+              id: deployment
+              uses: actions/deploy-pages@v4

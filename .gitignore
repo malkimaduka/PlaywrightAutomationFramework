@@ -11,3 +11,5 @@ playwright/.auth/
 # Allure reporting
 allure-results/
 allure-report/
+allure-public-results/
+allure-public-report/

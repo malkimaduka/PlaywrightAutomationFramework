@@ -21,7 +21,9 @@ export class HomePage {
         });
     }
     async navigateToHomePage() {
-        await this.page.goto('/');
+        await this.page.goto('/', {
+            waitUntil: 'domcontentloaded',
+        });
     }
     async verifyPageTitle(exppectedTitle: string) {
         await expect(this.page).toHaveTitle(exppectedTitle);

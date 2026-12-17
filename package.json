@@ -23,7 +23,9 @@
         "test:webkit": "playwright test --project=webkit --project=webkit-authenticated",
         "allure:clean": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
         "allure:generate": "allure generate allure-results --clean -o allure-report",
-        "allure:open": "allure open allure-report"
+        "allure:open": "allure open allure-report",
+        "allure:public:prepare": "node scripts/prepare-public-allure.cjs",
+        "allure:public:generate": "npm run allure:public:prepare && allure generate allure-public-results --clean -o allure-public-report"
     },
     "keywords": [],
     "author": "",
