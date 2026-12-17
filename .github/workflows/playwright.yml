@@ -69,12 +69,15 @@ jobs:
               run: npm ci
 
             - name: ESLint validation
+              id: lint
               run: npm run lint -- --max-warnings=0
 
             - name: Prettier formatting validation
+              id: format
               run: npm run format:check
 
             - name: TypeScript type checking
+              id: typecheck
               run: npm run typecheck
 
             - name: Install Playwright browsers
@@ -110,6 +113,16 @@ jobs:
                       exit 1
                       ;;
                   esac
+
+            - name: Generate Custom Test Summary
+              if: ${{ !cancelled() }}
+              env:
+                  TEST_SUITE: ${{ inputs.test_suite || 'regression' }}
+                  BROWSER: ${{ inputs.browser || 'all' }}
+                  LINT_STATUS: ${{ steps.lint.outcome }}
+                  FORMAT_STATUS: ${{ steps.format.outcome }}
+                  TYPECHECK_STATUS: ${{ steps.typecheck.outcome }}
+              run: npm run summary:generate
 
             - name: Generate Allure Report
               if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
