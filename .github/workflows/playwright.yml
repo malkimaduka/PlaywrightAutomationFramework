@@ -130,6 +130,9 @@ jobs:
 
             - name: Generate Public Allure Report
               if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+              env:
+                  TEST_SUITE: ${{ inputs.test_suite || 'regression' }}
+                  BROWSER: ${{ inputs.browser || 'all' }}
               run: npm run allure:public:generate
 
             - name: Publish test results

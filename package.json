@@ -26,7 +26,8 @@
         "allure:open": "allure open allure-report",
         "allure:public:prepare": "node scripts/prepare-public-allure.cjs",
         "allure:history:restore": "node scripts/restore-allure-history.cjs",
-        "allure:public:generate": "npm run allure:public:prepare && npm run allure:history:restore && allure generate allure-public-results --clean -o allure-public-report",
+        "allure:metadata:generate": "node scripts/generate-allure-metadata.cjs",
+        "allure:public:generate": "npm run allure:public:prepare && npm run allure:history:restore && npm run allure:metadata:generate && allure generate allure-public-results --clean -o allure-public-report",
         "summary:generate": "node scripts/generate-test-summary.cjs"
     },
     "keywords": [],
